@@ -4,10 +4,10 @@
 #define VERSION_H
 
 
-#define FIRMWARE_VERSION        "0.91.20"      // Last update 9/5/2019
+#define FIRMWARE_VERSION        "0.91.21"      // Last update 12/31/2026
 
 // NOTE:
-// Versions past 0.91.xx are for Rev 11 and later boards only
 // Version 0.90.03 from 3/11/2017 is the last version of firmware compatible with Rev 10 and earlier boards
+// Versions past 0.91.xx are for Rev 11 and later boards only
 
 #endif
