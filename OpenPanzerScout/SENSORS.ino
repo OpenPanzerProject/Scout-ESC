@@ -70,17 +70,19 @@ const float alpha = 0.9;
     // VNH2SP30 datasheet 
         // Iout/Isense = 11370 (typical)
     // VNH5019 datasheet
-        // Iout/Isense = 9245 (this is not directly from the datasheet, calculated from your known Rsense and Iout & Vsense from the listed values at 3A, 8A, 15A, 25A
+        // Iout/Isense = 7043 (page 13 of datasheet, average of multipliers for 3, 8, and 15 Amps)
 // Rearranged
     // Isense = Iout/(Typical Iout/Isense)
 // ADC input
     // Vsense = Isense * Rsense (where Vsense is the input into ADC and Rsense is 1.5k)
 // Combined
     // Vsense = (Iout / 11370) * 1.5k   Implies 132 millivolts reading per amp for VNH2SP30
-    // Vsense = (Iout /  9245) * 1.5k   Implies 162 millivolts reading per amp for VNH5019
+    // Vsense = (Iout /  7043) * 1.5k   Implies 213 millivolts reading per amp for VNH5019
+    // Vsense = (Iout /  4445) * 1.5k   Implies 337 millivolts reading per amp for VNH7040
 // Now that we know the volts reading per amp, we can calculate the amps per ADC step:
-    // 5V / 1024 ADC steps / 0.132 V per A = 37 mA current per ADC count VNH2SP30
-    // 5V / 1024 ADC steps / 0.162 V per A = 30 mA current per ADC count VNH5019
+    // 5V / 1024 ADC steps / 0.132 V per A = 37.0 mA current per ADC count VNH2SP30
+    // 5V / 1024 ADC steps / 0.213 V per A = 22.9 mA current per ADC count VNH5019
+    // 5V / 1024 ADC steps / 0.337 V per A = 14.5 mA current per ADC count VNH7040
 // The specific value is held in mA_per_ADC which is determined by the setting of the variable MotorChipVersion
 
     // Motor 1
@@ -158,5 +160,3 @@ const float alpha = 0.9;
 
     return Voltage;
 }
-
-

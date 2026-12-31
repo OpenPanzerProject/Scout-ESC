@@ -2,8 +2,14 @@
  * Source:              openpanzer.org              
  * Authors:             Luke Middleton
  *                      
- * Copyright 2019 Open Panzer
+ * Copyright 2026 Open Panzer
  *   
+ * TO COMPILE IN ARDUINO IDE: 
+ * ==============================================================
+ * Go to Tools menu, select "Arduino/Genuino Uno" as the board 
+ * ==============================================================
+ * 
+ * 
  * For more information, see the Open Panzer Wiki:
  * http://openpanzer.org/wiki/
  * 
@@ -164,7 +170,9 @@
         uint16_t TotalCurrent_mA =          0;          // How much total current is being drawn by both motors combined, in milliamps
         uint16_t M1_Current_mA =            0;          // Current for motor 1
         uint16_t M2_Current_mA =            0;          // Current for motor 2 
-        uint16_t mA_per_ADC =               30;         // How many mA of current is represented by every increment of the ADC reading. Is different depending on the motor driver chip: VNH2SP30 = 37, VNH5019 = 30
+        uint16_t mA_per_ADC =               23;         // How many mA of current is represented by every increment of the ADC reading. Will get set definitively later in setup(), depending
+                                                        // on the motor driver chip being used, but we initialize it here to VNH5019. 
+                                                        // VNH2SP30 = 37, VNH5019 = 23, VNH7040 = 14
 
     // Thermistor/temp-sensing
         #define TEMP_MEASURE_FREQ_MS        200         // How often to measure temperature in milliseconds
@@ -234,7 +242,7 @@ void setup()
         }
         else if (MotorChipVersion == 2)
         {   
-            mA_per_ADC = 30;        // VNH5019  motor chips
+            mA_per_ADC = 23;        // VNH5019  motor chips
         }
 
         // The Scout has the ability to accept serial commands that will adjust its minimum and maximum voltages, but the absolute maximum is determined by the 
@@ -515,7 +523,7 @@ void loop()
                 }
                 else
                 {   
-                    // Still in wver-temp indication - red blink two times
+                    // Still in over-temp indication - red blink two times
                     StatusLEDState = TURN_OFF;
                     ErrorLEDState = BLINK_STREAM_2;
                 }
@@ -883,9 +891,3 @@ void ErrorLEDOff(void)
 {
     digitalWrite(RedLED, LOW);
 }
-
-
-
-
-
-
